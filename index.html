@@ -3,132 +3,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nimbus — Secure Sign-In</title>
-<meta name="claude:search" content="A phishing-awareness demo styled as the sign-in page for Nimbus, a fictional cloud-account company with its own logo and branding. Typing any username and password and submitting reveals a 'You just fell for a scam' screen with tips on spotting phishing. No credentials are stored or sent. Also known as an anti-phishing gotcha page or scam-awareness demo.">
+<title>Nimbus — Sign in</title>
+<meta name="claude:search" content="A phishing-awareness demo styled as a clean, professional sign-in page for Nimbus, a fictional cloud-storage company with a simple logo. Typing any email and password and submitting reveals a 'You just fell for a scam' screen with tips on spotting phishing. No credentials are stored or sent. Also known as an anti-phishing gotcha page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#eef1f8;
-    --bg2:#e2e8f5;
+    --bg:#f6f7f9;
     --card:#ffffff;
-    --ink:#101728;
-    --muted:#64708a;
-    --line:#e2e7f0;
-    --brand:#4f46e5;
-    --brand2:#06b6d4;
-    --brand-ink:#ffffff;
-    --field:#f5f7fc;
-    --warn-bg:#fff7ed;
-    --warn-line:#fdba74;
-    --warn-ink:#9a3412;
-    --scam-bg:#7f1d1d;
-    --scam-ink:#fff1f2;
-    --shadow:0 18px 50px rgba(30,41,99,.14);
+    --ink:#15181d;
+    --muted:#6b7280;
+    --faint:#9aa1ad;
+    --line:#e3e6ea;
+    --line-strong:#cbd0d8;
+    --brand:#0b5fd1;
+    --brand-hover:#0a52b4;
+    --field:#ffffff;
+    --warn-bg:#fef6ef;
+    --warn-line:#f3d2b3;
+    --warn-ink:#8a4b16;
+    --scam-bg:#171a1f;
+    --scam-ink:#f4f5f7;
+    --scam-accent:#ff5a4d;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#0a0f1d;
-      --bg2:#0d1526;
-      --card:#121a2c;
-      --ink:#e9edf6;
-      --muted:#93a1bb;
-      --line:#243049;
-      --brand:#6366f1;
-      --brand2:#22d3ee;
-      --field:#0d1524;
-      --warn-bg:#2a1c0e;
-      --warn-line:#7c4a16;
-      --warn-ink:#fdba74;
-      --shadow:0 18px 50px rgba(0,0,0,.55);
+      --bg:#0e1013;
+      --card:#17191e;
+      --ink:#e9eaed;
+      --muted:#9aa1ad;
+      --faint:#6b7280;
+      --line:#262a31;
+      --line-strong:#333842;
+      --brand:#4f93f0;
+      --brand-hover:#5f9ff2;
+      --field:#1c1f25;
+      --warn-bg:#2a1d0f;
+      --warn-line:#4a341a;
+      --warn-ink:#e8b887;
+      --scam-bg:#0b0c0e;
+      --scam-ink:#f4f5f7;
     }
   }
   :root[data-theme="dark"]{
-    --bg:#0a0f1d;--bg2:#0d1526;--card:#121a2c;--ink:#e9edf6;--muted:#93a1bb;--line:#243049;
-    --brand:#6366f1;--brand2:#22d3ee;--field:#0d1524;--warn-bg:#2a1c0e;--warn-line:#7c4a16;--warn-ink:#fdba74;
-    --shadow:0 18px 50px rgba(0,0,0,.55);
+    --bg:#0e1013;--card:#17191e;--ink:#e9eaed;--muted:#9aa1ad;--faint:#6b7280;--line:#262a31;--line-strong:#333842;
+    --brand:#4f93f0;--brand-hover:#5f9ff2;--field:#1c1f25;--warn-bg:#2a1d0f;--warn-line:#4a341a;--warn-ink:#e8b887;--scam-bg:#0b0c0e;
   }
 
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
-    background:
-      radial-gradient(1100px 600px at 15% -10%, color-mix(in srgb,var(--brand) 16%,transparent), transparent 60%),
-      radial-gradient(900px 500px at 110% 110%, color-mix(in srgb,var(--brand2) 16%,transparent), transparent 55%),
-      linear-gradient(180deg,var(--bg),var(--bg2));
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    min-height:100vh;display:flex;align-items:center;justify-content:center;
-    padding:24px 16px;-webkit-font-smoothing:antialiased;
+    background:var(--bg);color:var(--ink);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:40px 16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
-  .wrap{width:100%;max-width:430px;}
+  .wrap{width:100%;max-width:400px;}
 
   /* ---------- brand ---------- */
-  .brand{display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:20px;}
-  .brand .mark{
-    width:42px;height:42px;border-radius:12px;
-    background:linear-gradient(135deg,var(--brand),var(--brand2));
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 45%,transparent);
-  }
-  .brand .mark svg{width:24px;height:24px;}
-  .brand .word{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;}
-  .brand .word span{background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:26px;}
+  .brand .mark{width:30px;height:30px;display:block;}
+  .brand .word{font-size:1.28rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);}
 
   /* ---------- card ---------- */
   .card{
-    background:var(--card);border:1px solid var(--line);border-radius:18px;
-    box-shadow:var(--shadow);padding:30px 30px 26px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+    padding:32px 30px;
   }
-  h1{font-size:1.22rem;text-align:center;margin:0 0 5px;font-weight:700;letter-spacing:-.01em;}
-  .sub{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 20px;line-height:1.45;}
+  h1{font-size:1.32rem;margin:0 0 4px;font-weight:600;letter-spacing:-.015em;}
+  .sub{color:var(--muted);font-size:.9rem;margin:0 0 22px;line-height:1.5;}
+
   .alert{
     background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);
-    font-size:.8rem;border-radius:10px;padding:10px 12px;margin-bottom:20px;line-height:1.45;display:flex;gap:8px;
+    font-size:.805rem;border-radius:8px;padding:10px 12px;margin-bottom:20px;line-height:1.45;display:flex;gap:9px;
   }
-  .alert b{white-space:nowrap;}
-  label{display:block;font-size:.77rem;font-weight:600;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em;}
-  .fieldrow{margin-bottom:15px;}
+  .alert svg{flex:0 0 auto;width:15px;height:15px;margin-top:1px;}
+
+  label{display:block;font-size:.83rem;font-weight:500;color:var(--ink);margin:0 0 7px;}
+  .fieldrow{margin-bottom:16px;}
   input[type=text],input[type=password]{
-    width:100%;background:var(--field);border:1px solid var(--line);border-radius:10px;
-    padding:12px 13px;font-size:1rem;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;
+    width:100%;background:var(--field);border:1px solid var(--line-strong);border-radius:8px;
+    padding:11px 12px;font-size:.95rem;font-family:inherit;color:var(--ink);outline:none;
+    transition:border-color .12s,box-shadow .12s;
   }
-  input::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent);}
-  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent);}
-  .row-between{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;margin:-2px 0 18px;}
-  .row-between a{color:var(--brand);text-decoration:none;font-weight:500;}
-  .row-between label{text-transform:none;letter-spacing:0;margin:0;font-weight:400;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;}
+  input::placeholder{color:var(--faint);}
+  input:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent);}
+
+  .labelrow{display:flex;justify-content:space-between;align-items:baseline;}
+  .labelrow a{font-size:.8rem;color:var(--brand);text-decoration:none;font-weight:500;}
+  .labelrow a:hover{text-decoration:underline;}
+
+  .remember{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);margin:4px 0 20px;cursor:pointer;}
+  .remember input{width:15px;height:15px;accent-color:var(--brand);margin:0;}
+
   button.primary{
-    width:100%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--brand-ink);
-    border:none;border-radius:10px;padding:13px;font-size:1rem;font-weight:600;cursor:pointer;
-    transition:filter .15s,transform .05s;box-shadow:0 8px 20px color-mix(in srgb,var(--brand) 32%,transparent);
+    width:100%;background:var(--brand);color:#fff;border:1px solid var(--brand);
+    border-radius:8px;padding:11px;font-size:.95rem;font-weight:600;font-family:inherit;cursor:pointer;
+    transition:background .12s;
   }
-  button.primary:hover{filter:brightness(1.07);}
-  button.primary:active{transform:translateY(1px);}
-  .err{color:#dc2626;font-size:.78rem;margin-top:8px;min-height:1em;text-align:center;}
-  .divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.74rem;margin:18px 0;}
+  button.primary:hover{background:var(--brand-hover);border-color:var(--brand-hover);}
+  button.primary:active{transform:translateY(.5px);}
+  .err{color:#d93025;font-size:.8rem;margin-top:9px;min-height:1em;}
+
+  .divider{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:.78rem;margin:22px 0 18px;}
   .divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1;}
-  .newacct{text-align:center;font-size:.85rem;color:var(--muted);}
+
+  .newacct{text-align:center;font-size:.88rem;color:var(--muted);}
   .newacct a{color:var(--brand);text-decoration:none;font-weight:600;}
-  .foot{text-align:center;color:var(--muted);font-size:.73rem;margin-top:22px;line-height:1.6;}
-  .foot a{color:var(--muted);text-decoration:none;}
-  .foot .sep{opacity:.5;margin:0 5px;}
+  .newacct a:hover{text-decoration:underline;}
+
+  .foot{text-align:center;color:var(--faint);font-size:.76rem;margin-top:26px;line-height:1.7;}
+  .foot a{color:var(--faint);text-decoration:none;}
+  .foot a:hover{text-decoration:underline;}
+  .foot .sep{margin:0 7px;opacity:.6;}
 
   /* ---------- reveal ---------- */
   .reveal{
-    display:none;background:var(--scam-bg);color:var(--scam-ink);border-radius:18px;
-    box-shadow:var(--shadow);padding:38px 30px;text-align:center;animation:pop .4s ease;
+    display:none;background:var(--scam-bg);color:var(--scam-ink);border-radius:12px;
+    box-shadow:0 10px 40px rgba(0,0,0,.28);padding:38px 30px;text-align:center;animation:pop .32s ease;
   }
-  @keyframes pop{from{transform:scale(.94);opacity:0;}to{transform:scale(1);opacity:1;}}
-  .reveal .emoji{font-size:3.4rem;line-height:1;margin-bottom:10px;}
-  .reveal h2{font-size:1.7rem;margin:0 0 10px;font-weight:800;letter-spacing:-.02em;}
-  .reveal p.lede{font-size:1rem;opacity:.93;margin:0 0 22px;line-height:1.5;}
-  .tips{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:12px;text-align:left;padding:16px 18px;margin-bottom:22px;}
-  .tips h3{margin:0 0 10px;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;opacity:.8;}
-  .tips ul{margin:0;padding-left:20px;}
-  .tips li{font-size:.9rem;line-height:1.55;margin-bottom:7px;}
+  @keyframes pop{from{transform:scale(.96);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .reveal .emoji{font-size:3.2rem;line-height:1;margin-bottom:12px;}
+  .reveal h2{font-size:1.6rem;margin:0 0 12px;font-weight:700;letter-spacing:-.02em;}
+  .reveal h2 b{color:var(--scam-accent);}
+  .reveal p.lede{font-size:.97rem;opacity:.9;margin:0 0 22px;line-height:1.55;}
+  .tips{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;text-align:left;padding:16px 18px;margin-bottom:22px;}
+  .tips h3{margin:0 0 11px;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;opacity:.65;font-weight:600;}
+  .tips ul{margin:0;padding-left:19px;}
+  .tips li{font-size:.9rem;line-height:1.55;margin-bottom:8px;}
   .tips li:last-child{margin-bottom:0;}
-  .note{font-size:.8rem;opacity:.75;margin:0 0 20px;line-height:1.5;}
-  button.again{background:var(--scam-ink);color:var(--scam-bg);border:none;border-radius:10px;padding:11px 22px;font-size:.92rem;font-weight:700;cursor:pointer;}
-  button.again:hover{filter:brightness(.92);}
+  .note{font-size:.79rem;opacity:.6;margin:0 0 20px;line-height:1.5;}
+  button.again{background:var(--scam-ink);color:var(--scam-bg);border:none;border-radius:8px;padding:11px 24px;font-size:.9rem;font-weight:600;font-family:inherit;cursor:pointer;}
+  button.again:hover{opacity:.9;}
 </style>
 </head>
 <body>
@@ -137,49 +145,45 @@
   <!-- LOGIN -->
   <div id="loginView">
     <div class="brand">
-      <div class="mark" aria-hidden="true">
-        <!-- cloud + upward spark mark -->
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6.5 19a4.5 4.5 0 0 1-.5-8.98A6 6 0 0 1 17.7 9.3 4 4 0 0 1 17.5 19H6.5Z"></path>
-          <path d="M12 16.5v-5"></path>
-          <path d="M9.7 13.3 12 11l2.3 2.3"></path>
-        </svg>
-      </div>
-      <div class="word">nim<span>bus</span></div>
+      <svg class="mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--brand)"/>
+        <path d="M11 21.5a3.5 3.5 0 0 1-.4-6.98A4.8 4.8 0 0 1 20 13.3a3.2 3.2 0 0 1-.1 6.2H11Z" fill="#fff" fill-opacity=".95"/>
+      </svg>
+      <span class="word">Nimbus</span>
     </div>
 
     <form class="card" id="loginCard" autocomplete="off" novalidate>
-      <h1>Sign in to your account</h1>
-      <p class="sub">Verify your identity to keep your Nimbus account secure.</p>
+      <h1>Sign in</h1>
+      <p class="sub">Use your Nimbus account to continue.</p>
 
       <div class="alert">
-        <span>⚠️</span>
-        <span><b>Action required:</b> Unusual sign-in activity detected. Your account will be locked in 24 hours if verification is not completed.</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>We noticed a new sign-in attempt. Confirm your details to avoid your account being locked within 24 hours.</span>
       </div>
 
       <div class="fieldrow">
-        <label for="user">Email or Username</label>
+        <label for="user">Email address</label>
         <input type="text" id="user" name="user" placeholder="you@example.com" autocomplete="off">
       </div>
       <div class="fieldrow">
-        <label for="pass">Password</label>
-        <input type="password" id="pass" name="pass" placeholder="••••••••" autocomplete="off">
+        <div class="labelrow">
+          <label for="pass">Password</label>
+          <a href="#" onclick="return false">Forgot?</a>
+        </div>
+        <input type="password" id="pass" name="pass" placeholder="Enter your password" autocomplete="off">
       </div>
 
-      <div class="row-between">
-        <label><input type="checkbox"> Keep me signed in</label>
-        <a href="#" onclick="return false">Forgot password?</a>
-      </div>
+      <label class="remember"><input type="checkbox"> Keep me signed in</label>
 
-      <button class="primary" type="submit">Verify &amp; Sign In</button>
+      <button class="primary" type="submit">Sign in</button>
       <div class="err" id="err" role="alert"></div>
 
-      <div class="divider">New to Nimbus?</div>
-      <p class="newacct"><a href="#" onclick="return false">Create a free account</a></p>
+      <div class="divider">or</div>
+      <p class="newacct">Don’t have an account? <a href="#" onclick="return false">Sign up</a></p>
     </form>
 
     <p class="foot">
-      © 2026 Nimbus Cloud, Inc. &nbsp;·&nbsp; Your files, anywhere.<br>
+      © 2026 Nimbus Cloud, Inc.<br>
       <a href="#" onclick="return false">Privacy</a><span class="sep">·</span><a href="#" onclick="return false">Terms</a><span class="sep">·</span><a href="#" onclick="return false">Help</a>
     </p>
   </div>
@@ -187,8 +191,8 @@
   <!-- REVEAL -->
   <div class="reveal" id="reveal" role="alert" aria-live="assertive">
     <div class="emoji">🎣</div>
-    <h2>You just fell for a scam!</h2>
-    <p class="lede">Relax — this is a safe demo, and <b>“Nimbus” isn’t a real company.</b> Nothing you typed was saved, stored, or sent anywhere. But on a <em>real</em> phishing page, a scammer would now have your password.</p>
+    <h2>You just <b>fell for a scam</b></h2>
+    <p class="lede">Relax — this is a safe demo, and “Nimbus” isn’t a real company. Nothing you typed was saved, stored, or sent anywhere. But on a <em>real</em> phishing page, a scammer would now have your password.</p>
 
     <div class="tips">
       <h3>How to spot the next one</h3>
@@ -219,9 +223,8 @@
       e.preventDefault();
       var u = document.getElementById('user').value.trim();
       var p = document.getElementById('pass').value;
-      if(!u || !p){ err.textContent = 'Please enter both an email/username and password.'; return; }
+      if(!u || !p){ err.textContent = 'Please enter your email and password.'; return; }
       err.textContent = '';
-      // Intentionally discard the values — nothing is kept.
       document.getElementById('user').value = '';
       document.getElementById('pass').value = '';
       loginView.style.display = 'none';
