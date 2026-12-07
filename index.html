@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Security Verification</title>
+<meta name="claude:search" content="A phishing-awareness demo that looks like a generic account security login screen. When a visitor types any username and password and submits, it reveals a 'You just fell for a scam' page with tips on spotting phishing. No credentials are stored or sent anywhere. Also known as an anti-phishing gotcha page or scam-awareness demo.">
+<style>
+  :root{
+    --bg:#f0f3f7;
+    --card:#ffffff;
+    --ink:#1a2330;
+    --muted:#5c6b7f;
+    --line:#dde3ec;
+    --brand:#1a56db;
+    --brand-ink:#ffffff;
+    --field:#f6f8fb;
+    --warn-bg:#fff7ed;
+    --warn-line:#fdba74;
+    --scam-bg:#7f1d1d;
+    --scam-ink:#fff1f2;
+    --shadow:0 10px 40px rgba(20,35,60,.12);
+  }
+  :root:not([data-theme="light"]){}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0c1220;
+      --card:#141c2b;
+      --ink:#e8edf4;
+      --muted:#93a1b5;
+      --line:#263244;
+      --brand:#3b82f6;
+      --field:#0e1726;
+      --warn-bg:#2a1c0e;
+      --warn-line:#7c4a16;
+      --shadow:0 10px 40px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0c1220;
+    --card:#141c2b;
+    --ink:#e8edf4;
+    --muted:#93a1b5;
+    --line:#263244;
+    --brand:#3b82f6;
+    --field:#0e1726;
+    --warn-bg:#2a1c0e;
+    --warn-line:#7c4a16;
+    --shadow:0 10px 40px rgba(0,0,0,.5);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{width:100%;max-width:420px;}
+
+  /* ---------- Login card ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:34px 30px 30px;
+  }
+  .lock{
+    width:52px;height:52px;border-radius:50%;
+    background:var(--brand);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 16px;
+  }
+  .lock svg{width:26px;height:26px;}
+  h1{
+    font-size:1.3rem;text-align:center;margin:0 0 6px;font-weight:700;letter-spacing:-.01em;
+  }
+  .sub{
+    text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 22px;line-height:1.45;
+  }
+  .alert{
+    background:var(--warn-bg);
+    border:1px solid var(--warn-line);
+    color:var(--ink);
+    font-size:.8rem;
+    border-radius:10px;
+    padding:10px 12px;
+    margin-bottom:20px;
+    line-height:1.45;
+    display:flex;gap:8px;
+  }
+  .alert b{white-space:nowrap;}
+  label{
+    display:block;font-size:.78rem;font-weight:600;color:var(--muted);
+    margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em;
+  }
+  .fieldrow{margin-bottom:16px;}
+  input[type=text],input[type=password]{
+    width:100%;
+    background:var(--field);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 13px;
+    font-size:1rem;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  input:focus{
+    border-color:var(--brand);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent);
+  }
+  .row-between{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:.82rem;margin:-4px 0 18px;
+  }
+  .row-between a{color:var(--brand);text-decoration:none;}
+  .row-between label{text-transform:none;letter-spacing:0;margin:0;font-weight:400;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer;}
+  button.primary{
+    width:100%;
+    background:var(--brand);
+    color:var(--brand-ink);
+    border:none;
+    border-radius:10px;
+    padding:13px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:filter .15s,transform .05s;
+  }
+  button.primary:hover{filter:brightness(1.07);}
+  button.primary:active{transform:translateY(1px);}
+  .foot{
+    text-align:center;color:var(--muted);font-size:.76rem;margin-top:18px;line-height:1.5;
+  }
+  .foot a{color:var(--brand);text-decoration:none;}
+  .err{color:#dc2626;font-size:.78rem;margin-top:6px;min-height:1em;}
+
+  /* ---------- Reveal screen ---------- */
+  .reveal{
+    display:none;
+    background:var(--scam-bg);
+    color:var(--scam-ink);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:38px 30px;
+    text-align:center;
+    animation:pop .4s ease;
+  }
+  @keyframes pop{from{transform:scale(.94);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .reveal .emoji{font-size:3.4rem;line-height:1;margin-bottom:10px;}
+  .reveal h2{font-size:1.7rem;margin:0 0 10px;font-weight:800;letter-spacing:-.02em;}
+  .reveal p.lede{font-size:1rem;opacity:.92;margin:0 0 22px;line-height:1.5;}
+  .tips{
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:12px;
+    text-align:left;
+    padding:16px 18px;
+    margin-bottom:22px;
+  }
+  .tips h3{margin:0 0 10px;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;opacity:.8;}
+  .tips ul{margin:0;padding-left:20px;}
+  .tips li{font-size:.9rem;line-height:1.55;margin-bottom:7px;}
+  .tips li:last-child{margin-bottom:0;}
+  .note{font-size:.8rem;opacity:.75;margin:0 0 20px;line-height:1.5;}
+  button.again{
+    background:var(--scam-ink);
+    color:var(--scam-bg);
+    border:none;border-radius:10px;
+    padding:11px 22px;font-size:.92rem;font-weight:700;cursor:pointer;
+  }
+  button.again:hover{filter:brightness(.92);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <form class="card" id="loginCard" autocomplete="off" novalidate>
+    <div class="lock" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+    </div>
+    <h1>Verify Your Account</h1>
+    <p class="sub">Unusual activity was detected. Please confirm your credentials to keep your account active.</p>
+
+    <div class="alert">
+      <span>⚠️</span>
+      <span><b>Action required:</b> Your account will be locked in 24 hours if verification is not completed.</span>
+    </div>
+
+    <div class="fieldrow">
+      <label for="user">Username or Email</label>
+      <input type="text" id="user" name="user" placeholder="you@example.com" autocomplete="off">
+    </div>
+
+    <div class="fieldrow">
+      <label for="pass">Password</label>
+      <input type="password" id="pass" name="pass" placeholder="••••••••" autocomplete="off">
+    </div>
+
+    <div class="row-between">
+      <label><input type="checkbox"> Remember me</label>
+      <a href="#" onclick="return false">Forgot password?</a>
+    </div>
+
+    <button class="primary" type="submit">Verify &amp; Secure Account</button>
+    <div class="err" id="err" role="alert"></div>
+
+    <p class="foot">Protected by Account Security Team™<br><a href="#" onclick="return false">Privacy Policy</a> · <a href="#" onclick="return false">Terms</a></p>
+  </form>
+
+  <!-- REVEAL -->
+  <div class="reveal" id="reveal" role="alert" aria-live="assertive">
+    <div class="emoji">🎣</div>
+    <h2>You just fell for a scam!</h2>
+    <p class="lede">Good news: this is a safe demo. Nothing you typed was saved, stored, or sent anywhere. But if this were a <em>real</em> phishing page, a scammer would now have your password.</p>
+
+    <div class="tips">
+      <h3>How to spot the next one</h3>
+      <ul>
+        <li><b>Urgency &amp; threats</b> — "Your account will be locked in 24 hours" pressures you to act without thinking.</li>
+        <li><b>Check the web address</b> — real companies use their own domain, not a look-alike or random link.</li>
+        <li><b>Vague greetings</b> — "Dear User" instead of your real name is a red flag.</li>
+        <li><b>Unexpected login requests</b> — go to the site directly instead of clicking email links.</li>
+        <li><b>Turn on 2-factor authentication</b> — it protects you even if a password leaks.</li>
+      </ul>
+    </div>
+
+    <p class="note">This page was created for phishing-awareness and education. It does not collect any information.</p>
+    <button class="again" id="again" type="button">Try again</button>
+  </div>
+
+</div>
+
+<script>
+  (function(){
+    var form   = document.getElementById('loginCard');
+    var reveal = document.getElementById('reveal');
+    var err    = document.getElementById('err');
+    var again  = document.getElementById('again');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var u = document.getElementById('user').value.trim();
+      var p = document.getElementById('pass').value;
+
+      if(!u || !p){
+        err.textContent = 'Please enter both a username and password.';
+        return;
+      }
+      err.textContent = '';
+      // We intentionally do NOT keep these values. Clear them immediately.
+      document.getElementById('user').value = '';
+      document.getElementById('pass').value = '';
+
+      form.style.display = 'none';
+      reveal.style.display = 'block';
+      reveal.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+
+    again.addEventListener('click', function(){
+      reveal.style.display = 'none';
+      form.style.display = 'block';
+      err.textContent = '';
+      form.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+  })();
+</script>
+</body>
+</html>
